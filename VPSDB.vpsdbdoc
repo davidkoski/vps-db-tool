@@ -491,6 +491,16 @@
 
       }
     },
+    "https://pinballnirvana.com/forums/resources/any.8877/" : {
+      "permanent" : {
+
+      }
+    },
+    "https://pinballnirvana.com/forums/resources/any.8881/" : {
+      "permanent" : {
+
+      }
+    },
     "https://pinballnirvana.com/forums/resources/humpty-dumpty-gottlieb-1947.6213/" : {
       "obsolete" : {
 
@@ -1186,6 +1196,78 @@
 
         ],
         "name" : "Andromeda Tokyo 2074 - Pinball Rules"
+      }
+    },
+    "https://vpuniverse.com/files/file/33268-any/" : {
+      "missingGame" : {
+        "falsePositives" : [
+
+        ],
+        "name" : "Caribbean Cruise (Gottlieb1989)"
+      }
+    },
+    "https://vpuniverse.com/files/file/33454-any/" : {
+      "missingGame" : {
+        "falsePositives" : [
+
+        ],
+        "name" : "Papillon"
+      }
+    },
+    "https://vpuniverse.com/files/file/33455-any/" : {
+      "missingGame" : {
+        "falsePositives" : [
+
+        ],
+        "name" : "Papillon"
+      }
+    },
+    "https://vpuniverse.com/files/file/33456-any/" : {
+      "missingGame" : {
+        "falsePositives" : [
+          "CcjhKd_m"
+        ],
+        "name" : "Ator"
+      }
+    },
+    "https://vpuniverse.com/files/file/33457-any/" : {
+      "missingGame" : {
+        "falsePositives" : [
+          "CcjhKd_m"
+        ],
+        "name" : "Ator"
+      }
+    },
+    "https://vpuniverse.com/files/file/33458-any/" : {
+      "missingGame" : {
+        "falsePositives" : [
+
+        ],
+        "name" : "24 heures du mans"
+      }
+    },
+    "https://vpuniverse.com/files/file/33459-any/" : {
+      "missingGame" : {
+        "falsePositives" : [
+
+        ],
+        "name" : "24 heures du mans"
+      }
+    },
+    "https://vpuniverse.com/files/file/33460-any/" : {
+      "missingGame" : {
+        "falsePositives" : [
+
+        ],
+        "name" : "Orbit 1"
+      }
+    },
+    "https://vpuniverse.com/files/file/33461-any/" : {
+      "missingGame" : {
+        "falsePositives" : [
+
+        ],
+        "name" : "Orbit 1"
       }
     },
     "https://vpuniverse.com/files/file/5257-grand-slam-gottlieb-1953/" : {
