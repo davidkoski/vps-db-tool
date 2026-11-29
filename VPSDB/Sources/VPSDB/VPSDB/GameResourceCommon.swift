@@ -99,9 +99,23 @@ public enum MergeURLAction: Sendable, Equatable {
 
 extension GameResource {
 
+    /// The url to merge into another resource -- for tutorials the YouTube
+    /// url (they are stored by `youtubeId`) or `url`.
+    var mergeSourceURL: URL? {
+        if let tutorial = self as? Tutorial {
+            tutorial.youtubeURL ?? tutorial.url
+        } else {
+            url
+        }
+    }
+
     func shouldMerge(normalizedURL: URL, canonicalAuthor: String) -> MergeURLAction? {
         let resourceFirstAuthor = canonicalizeAuthor(gameResource.authors.first?.name)
         if canonicalAuthor != resourceFirstAuthor { return nil }
+
+        if let tutorial = self as? Tutorial {
+            return tutorial.shouldMergeTutorial(normalizedURL: normalizedURL)
+        }
 
         let site = Site(normalizedURL)
         for url in urls {
@@ -120,7 +134,14 @@ extension GameResource {
 
     @discardableResult
     mutating public func mergeURL(other: any GameResource) -> MergeURLAction? {
-        guard let url = other.url else { return nil }
+        guard let url = other.mergeSourceURL else { return nil }
+
+        if var tutorial = self as? Tutorial {
+            let result = tutorial.mergeTutorial(url: url, createdAt: other.createdAt)
+            self = tutorial as! Self
+            return result
+        }
+
         let site = Site(url)
 
         var replaced: URL?
@@ -152,6 +173,57 @@ extension GameResource {
         }
     }
 
+}
+
+extension Tutorial {
+
+    /// The YouTube watch url for `youtubeId`.
+    public var youtubeURL: URL? {
+        youtubeId.flatMap { URL(string: "https://www.youtube.com/watch?v=\($0)") }
+    }
+
+    /// Tutorials have two url slots -- `youtubeId` and `url` -- rather than
+    /// a list: a YouTube url can go in an empty `youtubeId` (a different
+    /// video is a different tutorial), any other url in an empty `url` or
+    /// replace one from the same site.
+    func shouldMergeTutorial(normalizedURL: URL) -> MergeURLAction? {
+        if youtubeVideoId(normalizedURL) != nil {
+            return youtubeId == nil ? .add : nil
+        }
+
+        guard let url else { return .add }
+        if url == normalizedURL {
+            // we already have it
+            return nil
+        }
+        if Site(url) == Site(normalizedURL) {
+            return .replace(url)
+        }
+        return nil
+    }
+
+    /// Put `url` in the matching slot -- see ``shouldMergeTutorial(normalizedURL:)``.
+    mutating func mergeTutorial(url newURL: URL, createdAt: Date) -> MergeURLAction? {
+        var result = MergeURLAction.add
+
+        if let id = youtubeVideoId(newURL) {
+            if let youtubeURL, youtubeId != id {
+                result = .replace(youtubeURL)
+            }
+            youtubeId = id
+        } else {
+            if let url, url != newURL {
+                result = .replace(url)
+            }
+            url = newURL
+        }
+
+        if createdAt > gameResource.createdAt {
+            gameResource.createdAt = createdAt
+        }
+        gameResource.updatedAt = Date()
+        return result
+    }
 }
 
 extension Array where Element: GameResource {

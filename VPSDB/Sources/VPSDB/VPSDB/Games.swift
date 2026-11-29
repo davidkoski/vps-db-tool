@@ -712,7 +712,7 @@ public struct Game: Metadata, HasScreenshot, Identifiable, Sendable, CustomStrin
     public func shouldMergeURL<T: GameResource>(_ item: T) -> [(T, MergeURLAction)] {
         guard let firstAuthor = item.gameResource.authors.first else { return [] }
         let firstAuthorName = canonicalizeAuthor(firstAuthor.name)
-        guard let url = item.url else { return [] }
+        guard let url = item.mergeSourceURL else { return [] }
 
         return self[item.kind]
             .compactMap {

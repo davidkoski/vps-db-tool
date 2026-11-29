@@ -33,6 +33,7 @@ private let authorMap = [
     "francisco666": "Francisco",
     "fpozo45": "Francisco",
     "conrado": "Francisco",
+    "rumbaabaa": "Rumbaabaa PinVids",
 ]
 
 public func canonicalizeAuthor(_ author: String?) -> String {

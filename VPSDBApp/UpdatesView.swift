@@ -476,7 +476,7 @@ struct UpdatesView: View {
             return [.pupPack]
         default:
             let interchangeable: [GameResourceKind] = [
-                .mediaPack, .pupPack, .wheelArt, .topper, .rule,
+                .mediaPack, .pupPack, .wheelArt, .topper, .rule, .tutorial,
             ]
             guard interchangeable.contains(kind) else { return [] }
             return interchangeable.filter { $0 != kind }
