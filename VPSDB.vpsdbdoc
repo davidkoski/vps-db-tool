@@ -501,6 +501,26 @@
 
       }
     },
+    "https://pinballnirvana.com/forums/resources/any.8882/" : {
+      "permanent" : {
+
+      }
+    },
+    "https://pinballnirvana.com/forums/resources/any.8884/" : {
+      "permanent" : {
+
+      }
+    },
+    "https://pinballnirvana.com/forums/resources/any.8887/" : {
+      "permanent" : {
+
+      }
+    },
+    "https://pinballnirvana.com/forums/resources/any.8888/" : {
+      "permanent" : {
+
+      }
+    },
     "https://pinballnirvana.com/forums/resources/humpty-dumpty-gottlieb-1947.6213/" : {
       "obsolete" : {
 
@@ -1270,6 +1290,16 @@
         "name" : "Orbit 1"
       }
     },
+    "https://vpuniverse.com/files/file/33575-any/" : {
+      "version" : {
+        "parsed" : "0_1"
+      }
+    },
+    "https://vpuniverse.com/files/file/33629-any/" : {
+      "permanent" : {
+
+      }
+    },
     "https://vpuniverse.com/files/file/5257-grand-slam-gottlieb-1953/" : {
       "obsolete" : {
 
@@ -1653,6 +1683,16 @@
     "https://www.vpforums.org/index.php?app=downloads&showfile=19973" : {
       "version" : {
         "parsed" : "0.1"
+      }
+    },
+    "https://www.vpforums.org/index.php?app=downloads&showfile=20017" : {
+      "version" : {
+        "parsed" : "0_1"
+      }
+    },
+    "https://www.vpforums.org/index.php?app=downloads&showfile=20021" : {
+      "obsolete" : {
+
       }
     },
     "https://www.vpforums.org/index.php?app=downloads&showfile=7377" : {
