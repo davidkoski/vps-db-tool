@@ -932,6 +932,31 @@
         "parsed" : "1.0.0"
       }
     },
+    "https://vpuniverse.com/files/file/29995-any/" : {
+      "permanent" : {
+
+      }
+    },
+    "https://vpuniverse.com/files/file/30008-any/" : {
+      "permanent" : {
+
+      }
+    },
+    "https://vpuniverse.com/files/file/30013-any/" : {
+      "permanent" : {
+
+      }
+    },
+    "https://vpuniverse.com/files/file/30024-any/" : {
+      "permanent" : {
+
+      }
+    },
+    "https://vpuniverse.com/files/file/30056-any/" : {
+      "permanent" : {
+
+      }
+    },
     "https://vpuniverse.com/files/file/30093-any/" : {
       "version" : {
         "parsed" : "1.0.0"
@@ -940,6 +965,11 @@
     "https://vpuniverse.com/files/file/30094-any/" : {
       "version" : {
         "parsed" : "FizX3.3 V1.00"
+      }
+    },
+    "https://vpuniverse.com/files/file/30135-any/" : {
+      "permanent" : {
+
       }
     },
     "https://vpuniverse.com/files/file/30165-any/" : {
@@ -1292,7 +1322,7 @@
     },
     "https://vpuniverse.com/files/file/33575-any/" : {
       "version" : {
-        "parsed" : "0_1"
+        "parsed" : "0_2"
       }
     },
     "https://vpuniverse.com/files/file/33629-any/" : {
