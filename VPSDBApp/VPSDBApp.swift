@@ -95,6 +95,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         } makeDocument: { _, _ in
             VPSDBDocument()
         }
+        .defaultSize(width: 1400, height: 900)
         .onChange(of: settings.gamesURL) { oldValue, newValue in
             db = try! Database.load(directory: newValue)
         }
