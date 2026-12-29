@@ -521,6 +521,11 @@
 
       }
     },
+    "https://pinballnirvana.com/forums/resources/any.8891/" : {
+      "permanent" : {
+
+      }
+    },
     "https://pinballnirvana.com/forums/resources/humpty-dumpty-gottlieb-1947.6213/" : {
       "obsolete" : {
 
@@ -915,6 +920,11 @@
     "https://vpuniverse.com/files/file/29179-any/" : {
       "version" : {
         "parsed" : "FizX3.3 V1.00"
+      }
+    },
+    "https://vpuniverse.com/files/file/29287-toledo-williams-1975-clear-wheel-logo-4k/" : {
+      "obsolete" : {
+
       }
     },
     "https://vpuniverse.com/files/file/29542-any/" : {
@@ -1327,6 +1337,11 @@
     },
     "https://vpuniverse.com/files/file/33629-any/" : {
       "permanent" : {
+
+      }
+    },
+    "https://vpuniverse.com/files/file/33902-any/" : {
+      "obsolete" : {
 
       }
     },
