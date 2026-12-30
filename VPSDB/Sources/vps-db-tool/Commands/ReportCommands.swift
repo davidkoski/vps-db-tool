@@ -26,14 +26,14 @@ struct ReportCommand: AsyncParsableCommand {
             (.table, true),
             (.b2s, true),
             (.rom, false),
-            (.pupPack, false),
-            (.altColor, false),
-            (.altSound, false),
+            (.pupPack, true),
+            (.altColor, true),
+            (.altSound, true),
             (.pov, false),
-            (.wheelArt, false),
-            (.topper, false),
-            (.mediaPack, false),
-            (.rule, false),
+            (.wheelArt, true),
+            (.topper, true),
+            (.mediaPack, true),
+            (.rule, true),
         ]
 
         var items = [Item]()
