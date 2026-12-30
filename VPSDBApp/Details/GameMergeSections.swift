@@ -125,9 +125,22 @@ struct MoveResourceSection: View {
 
     private static let kinds = GameResourceKind.allCases.sorted().filter { $0 != .game }
 
+    private enum Action: String, CaseIterable {
+        case move = "Move"
+        case copy = "Copy"
+    }
+
+    @State private var action = Action.move
+
     var body: some View {
-        Section("Move a Resource Here") {
+        Section("\(action.rawValue) a Resource Here") {
             HStack {
+                Picker("Action", selection: $action) {
+                    ForEach(Action.allCases, id: \.self) { a in
+                        Text(a.rawValue).tag(a)
+                    }
+                }
+
                 Picker("Kind", selection: $kind) {
                     Text("All").tag(GameResourceKind?.none)
                     Divider()
@@ -159,7 +172,7 @@ struct MoveResourceSection: View {
                             .font(.caption)
                             ResourceSummaryRow(resource: resource)
                         }
-                        Button("Move…", systemImage: "arrow.right.circle") {
+                        Button("\(action.rawValue)…", systemImage: "arrow.right.circle") {
                             pending = result
                         }
                         .buttonStyle(.borderless)
@@ -172,7 +185,7 @@ struct MoveResourceSection: View {
             await search()
         }
         .confirmationDialog(
-            "Move \(pending?.kind.rawValue ?? "")?",
+            "\(action.rawValue) \(pending?.kind.rawValue ?? "")?",
             isPresented: Binding {
                 pending != nil
             } set: {
@@ -180,8 +193,8 @@ struct MoveResourceSection: View {
             },
             presenting: pending
         ) { result in
-            Button("Move") {
-                move(result)
+            Button(action.rawValue) {
+                apply(result)
             }
         } message: { result in
             let description = currentResource(result).map(describe) ?? result.id
@@ -221,15 +234,21 @@ struct MoveResourceSection: View {
                 .prefix(resultLimit))
     }
 
-    private func move(_ result: SearchResult) {
-        log.info("move \(result.kind) \(result.id) from \(result.game.id) to \(gameId)")
+    private func apply(_ result: SearchResult) {
+        log.info(
+            "\(action.rawValue) \(result.kind) \(result.id) from \(result.game.id) to \(gameId)")
         do {
-            try db.move(kind: result.kind, id: result.id, from: result.game.id, to: gameId)
+            switch action {
+            case .move:
+                try db.move(kind: result.kind, id: result.id, from: result.game.id, to: gameId)
+            case .copy:
+                try db.copy(kind: result.kind, id: result.id, from: result.game.id, to: gameId)
+            }
             results.removeAll { $0.id == result.id }
             error = nil
         } catch {
-            log.error("Failed to move \(result.kind) \(result.id): \(error)")
-            self.error = "Unable to move: \(error.localizedDescription)"
+            log.error("Failed to \(action.rawValue) \(result.kind) \(result.id): \(error)")
+            self.error = "Unable to \(action.rawValue): \(error.localizedDescription)"
         }
     }
 }

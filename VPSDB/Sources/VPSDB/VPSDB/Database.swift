@@ -191,6 +191,25 @@ public struct Database: Codable, Sendable {
         }
     }
 
+    /// Copy a resource from one game to another.
+    ///
+    /// Writes the target first, so a failure part way leaves the resource in
+    /// both games rather than neither.
+    public mutating func copy(
+        kind: GameResourceKind, id: String, from sourceId: String, to targetId: String
+    ) throws {
+        guard sourceId != targetId,
+            let source = games.byId[sourceId],
+            let resource = source[kind].first(where: { $0.id == id })
+        else { return }
+
+        try update(targetId) { game in
+            var resource = resource
+            resource.id = newId()
+            game.add(resource)
+        }
+    }
+
     /// Move a resource out of its game into `newGame` (not yet in the db),
     /// which is written with it.
     ///

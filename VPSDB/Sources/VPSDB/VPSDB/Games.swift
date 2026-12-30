@@ -154,7 +154,7 @@ private struct ParsedVersion: Comparable {
 }
 
 public protocol Metadata {
-    var id: String { get }
+    var id: String { get set }
     var version: String? { get }
     var createdAt: Date { get }
     var updatedAt: Date { get }
@@ -580,7 +580,7 @@ public struct IPDBURL: CodingCustomizable {
 @Codable
 public struct Game: Metadata, HasScreenshot, Identifiable, Sendable, CustomStringConvertible {
 
-    public let id: String
+    public var id: String
 
     @CustomCoding(OmitDateUnixEpoch.self) public var createdAt: Date
     @CustomCoding(OmitDateUnixEpoch.self) public var updatedAt: Date
