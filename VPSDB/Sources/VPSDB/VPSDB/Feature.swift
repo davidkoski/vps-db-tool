@@ -27,8 +27,9 @@ private let tableFeaturePatterns: [ScanPattern<TableFeature>] = [
 ]
 
 private let tableCommentPatterns: [ScanPattern<String>] = [
-    .init(/sideblade/.ignoresCase(), "Sideblade Mod"),
-    .init(/side blade/.ignoresCase(), "Sideblade Mod"),
+    // triggering too often
+    //    .init(/sideblade/.ignoresCase(), "Sideblade Mod"),
+    //    .init(/side blade/.ignoresCase(), "Sideblade Mod"),
 ]
 
 /// https://github.com/VirtualPinballSpreadsheet/vps-frontend/blob/master/src/lib/types/VPin.ts#L129
