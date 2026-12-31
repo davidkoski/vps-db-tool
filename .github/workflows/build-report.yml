@@ -5,7 +5,7 @@ name: Build Report
 
 on:
   schedule:
-    - cron: '15 4,16 * * *'
+    - cron: '17 4,12,20 * * *'
   workflow_dispatch:
 
 permissions:
